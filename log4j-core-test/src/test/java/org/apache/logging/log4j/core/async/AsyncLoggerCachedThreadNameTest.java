@@ -37,19 +37,21 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag(Tags.ASYNC_LOGGERS)
-class AsyncLoggerTestCachedThreadName {
+class AsyncLoggerCachedThreadNameTest {
 
     @TempLoggingDir
     private static Path loggingPath;
 
     @BeforeAll
     static void beforeClass() {
+        System.setProperty("log4j2.asyncLoggerThreadNameStrategy", "CACHED");
         System.setProperty(Constants.LOG4J_CONTEXT_SELECTOR, AsyncLoggerContextSelector.class.getName());
         System.setProperty(ConfigurationFactory.CONFIGURATION_FILE_PROPERTY, "AsyncLoggerTest.xml");
     }
 
     @AfterAll
     static void afterClass() {
+        System.clearProperty("log4j2.asyncLoggerThreadNameStrategy");
         System.setProperty(Constants.LOG4J_CONTEXT_SELECTOR, Strings.EMPTY);
     }
 
