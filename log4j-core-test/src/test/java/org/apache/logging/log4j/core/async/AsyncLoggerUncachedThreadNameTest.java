@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -32,6 +33,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.test.CoreLoggerContexts;
 import org.apache.logging.log4j.core.test.junit.Tags;
+import org.apache.logging.log4j.test.junit.TempLoggingDir;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -39,6 +41,9 @@ import org.junit.jupiter.api.Test;
 
 @Tag(Tags.ASYNC_LOGGERS)
 class AsyncLoggerUncachedThreadNameTest {
+
+    @TempLoggingDir
+    private static Path loggingPath;
 
     @BeforeAll
     static void beforeClass() {
@@ -56,7 +61,7 @@ class AsyncLoggerUncachedThreadNameTest {
 
     @Test
     void testAsyncLogUsesCurrentThreadName() throws Exception {
-        final File file = new File("target", "AsyncLoggerTest.log");
+        final File file = loggingPath.resolve("AsyncLoggerTest.log").toFile();
         file.delete();
         final Logger log = LogManager.getLogger("com.foo.Bar");
 

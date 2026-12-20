@@ -24,12 +24,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.config.ConfigurationFactory;
 import org.apache.logging.log4j.core.test.CoreLoggerContexts;
 import org.apache.logging.log4j.core.test.junit.Tags;
 import org.apache.logging.log4j.core.util.Constants;
 import org.apache.logging.log4j.core.util.DummyNanoClock;
+import org.apache.logging.log4j.test.junit.TempLoggingDir;
 import org.apache.logging.log4j.util.Strings;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -38,6 +40,9 @@ import org.junit.jupiter.api.Test;
 
 @Tag(Tags.ASYNC_LOGGERS)
 class AsyncLoggerTest {
+
+    @TempLoggingDir
+    private static Path loggingPath;
 
     @BeforeAll
     static void beforeClass() {
@@ -52,7 +57,7 @@ class AsyncLoggerTest {
 
     @Test
     void testAsyncLogWritesToLog() throws Exception {
-        final File file = new File("target", "AsyncLoggerTest.log");
+        final File file = loggingPath.resolve("AsyncLoggerTest.log").toFile();
         // System.out.println(f.getAbsolutePath());
         file.delete();
 

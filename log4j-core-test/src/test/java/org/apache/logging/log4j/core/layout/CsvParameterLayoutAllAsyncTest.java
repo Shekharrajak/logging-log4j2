@@ -16,12 +16,14 @@
  */
 package org.apache.logging.log4j.core.layout;
 
+import java.nio.file.Path;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.Logger;
 import org.apache.logging.log4j.core.async.AsyncLoggerContextSelector;
 import org.apache.logging.log4j.core.config.ConfigurationFactory;
 import org.apache.logging.log4j.core.util.Constants;
+import org.apache.logging.log4j.test.junit.TempLoggingDir;
 import org.apache.logging.log4j.util.Strings;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -35,6 +37,9 @@ import org.junit.jupiter.api.Test;
  */
 @Tag("Layouts.Csv")
 class CsvParameterLayoutAllAsyncTest {
+
+    @TempLoggingDir
+    private static Path loggingPath;
 
     @BeforeAll
     static void beforeClass() {
